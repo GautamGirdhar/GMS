@@ -25,3 +25,11 @@ urlpatterns = [
     path('coach/', decorator_include(login_required,"coach.urls",namespace="coach")),
     path('transaction/', decorator_include(manager_access,"transaction.urls",namespace="transaction")),
 ]
+from . import desk
+from django.contrib.auth.views import PasswordChangeView
+urlpatterns += [
+    path('reports/',desk.reports,name='reports'),
+    path('settings/password/',PasswordChangeView.as_view(template_name='password.html',success_url='/desk/profile/')),
+    path('desk/<str:section>/',desk.desk,name='desk'),
+    path('desk/<str:section>/<int:pk>/',desk.desk,name='record'),
+]

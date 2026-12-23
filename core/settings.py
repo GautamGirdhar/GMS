@@ -6,11 +6,15 @@ environ.Env.read_env()
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = env("SECRET_KEY")
+from django.core.management.utils import get_random_secret_key
+key_file = BASE_DIR / ".local-key"
+if not key_file.exists():
+    key_file.write_text(get_random_secret_key())
+SECRET_KEY = env("SECRET_KEY", default=key_file.read_text())
 
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["localhost","127.0.0.1","testserver"]
 
 
 # Application definition
@@ -39,6 +43,7 @@ MIDDLEWARE = [
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
+    'core.validation.InputChecks',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
@@ -63,7 +68,9 @@ TEMPLATES = [
 WSGI_APPLICATION = 'core.wsgi.application'
 
 #MySQL Database
-DATABASES = {
+DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": env("GMS_DB", default=str(BASE_DIR / "db.sqlite3"))}}
+if env.bool("USE_MYSQL", default=False):
+    DATABASES = {
     'default': {
         # Server
         # 'ENGINE': 'mysql.connector.django',

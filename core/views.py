@@ -38,10 +38,10 @@ def index(request):
         user = authenticate(request, username=username, password=password)
         if user is not None:
             next_url = request.GET.get('next')
-            if next_url:
+            if next_url and next_url.startswith('/') and not next_url.startswith('//'):
                 success_url = next_url
             else:
-                success_url = "/employeeDashboard/"
+                success_url = "/managerDashboard/" if user.is_manager else "/employeeDashboard/"
             login(request,user)   
             # Redirect the user to suitable url
             return redirect(success_url)
@@ -56,18 +56,17 @@ def logout(request):
 
 @login_required
 def initialize(request):
-    meta = MetaData.objects.last()
+    meta = MetaData.objects.last() or MetaData.objects.create(lastChecked=timezone.now().date())
     current_month = timezone.now().month
     current_year = timezone.now().year
 
-    lastChecked = str(meta.lastChecked)
-    lastChecked = lastChecked[5:7]
+
     
-    if lastChecked != str(current_month):
+    if not meta.lastChecked or (meta.lastChecked.year, meta.lastChecked.month) != (current_year, current_month):
         # Member
         members = Member.objects.all()
         for member in members:
-            if member.package.frequency == "monthly" and member.status == True:
+            if member.package and member.package.frequency == "monthly" and member.status == True:
                 bill = member.package.price            
 
                 bill_due = bill
@@ -91,20 +90,21 @@ def initialize(request):
         for coach in coaches:
             if coach.status == True:
                 salary = coach.salary
-                coach.due += salary
+                coach.due += salary or 0
                 coach.save()
         # Employee
         employees = User.objects.all()
         for employee in employees:
             if employee.is_employee and employee.status == True:
                 salary = employee.salary
-                employee.due += salary
+                employee.due += salary or 0
                 employee.save()
 
-    meta.lastChecked = timezone.now()
+    meta.lastChecked = timezone.now().date()
     meta.save()
 
-@login_required
+from .decorators import manager_access
+@manager_access
 def managerDashboard(request):
     initialize(request)
     current_month_name = timezone.now().strftime('%B')
@@ -164,6 +164,8 @@ def managerDashboard(request):
         'current_month_name':current_month_name,
         'funds':funds
     }
+    from .desk import metrics
+    context.update(metrics())
     return render(request, "dashboard/manager.html",context)
 
 @login_required
@@ -184,7 +186,7 @@ def employeeDashboard(request):
             flag = 1
             break
 
-    attendance = Attendance.objects.filter(date__week_day=week_day[current_day],employee = user,attendance = True)
+    attendance = Attendance.objects.filter(date__date=timezone.now().date(),employee = user,attendance = True)
     # Attendance Already Given
     if attendance.count() > 0:
         flag = 2
@@ -201,7 +203,7 @@ def employeeDashboard(request):
                     current_coaches.append(coach)
                     break
         for curr in current_coaches:
-            attendances = Attendance.objects.filter(date__week_day=week_day[current_day],coach = curr)
+            attendances = Attendance.objects.filter(date__date=timezone.now().date(),coach = curr)
             if attendances.count() == 0:
                 absent_list.append(curr)
             else:
@@ -258,39 +260,30 @@ def initAttendance(request):
         )
     Attendance.objects.bulk_create(bulk_coach)
 
+@login_required
 def employeeAttendance(request):
-    current_day = (datetime.now()).strftime('%A')
+    return mark_shift(request,employee=request.user)
 
-    attendance = Attendance.objects.filter(date__week_day=week_day[current_day])
 
-    if attendance.count() == 0:
-        initAttendance(request)
-        attendance = Attendance.objects.get(employee = request.user,attendance=False)
-        attendance.attendance = True
-        attendance.save()
-    else:
-        attendance = Attendance.objects.get(employee = request.user,attendance=False)
-        attendance.attendance = True
-        attendance.save()
-    return redirect('/employeeDashboard/')
-
+@login_required
 def coachAttendance(request,pk):
-    coach = Coach.objects.get(id = pk)
-    current_day = (datetime.now()).strftime('%A')
+    from django.shortcuts import get_object_or_404
+    return mark_shift(request,coach=get_object_or_404(Coach,pk=pk,status=True))
 
-    attendance = Attendance.objects.filter(date__week_day=week_day[current_day])
 
-    if attendance.count() == 0:
-        initAttendance(request)
-        attendance = Attendance.objects.get(coach = coach,attendance=False)
-        attendance.attendance = True
-        attendance.save()
+def mark_shift(request,**person):
+    now = timezone.now()
+    staff = next(iter(person.values()))
+    if staff.get_schedules_filter(now.strftime('%A')).filter(start_time__lte=now.time(),end_time__gte=now.time()).exists():
+        row = Attendance.objects.filter(date__date=now.date(),**person).first()
+        if not row:
+            row = Attendance(date=now,is_employee='employee' in person,is_coach='coach' in person,**person)
+        row.attendance = True
+        row.save()
     else:
-        attendance = Attendance.objects.get(coach = coach,attendance=False)
-        attendance.attendance = True
-        attendance.save()
-
+        messages.error(request,'Outside scheduled hours.')
     return redirect('/employeeDashboard/')
+
 
 def coachDashboard(request):
     if request.method == "POST":

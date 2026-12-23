@@ -1,0 +1,41 @@
+:root{--tblr-primary:#e56418;--tblr-link-color:#ad4207;--tblr-body-bg:#f3f5fa;--tblr-body-color:#152742}
+body{font-family:"Segoe UI",sans-serif}
+.navbar-vertical,.guest,.guest .page-wrapper{background:#101e35!important}
+.brand{font-size:19px!important;font-weight:750;color:white!important}
+.brand i,.metric i{color:#ff812f}
+.navbar-vertical .nav-link{color:#d4deef!important;border-radius:7px;margin:1px 12px;padding:8px 12px!important;min-height:36px!important}
+.navbar-vertical .nav-link.active,.navbar-vertical .nav-link:hover{background:#293b56;color:white!important}
+.nav-link.active i{color:#ff842e}
+.navbar-vertical .subheader{padding:13px 24px 4px;color:#92a5c3;letter-spacing:.12em}
+.nav-link-icon{margin-right:10px}
+.page-wrapper{min-width:0}
+body .conponentSection,.componentWrapper{background:transparent!important;min-width:0}
+body .conponentSection{padding:24px!important}
+body .bg-blue-900,body button[type=submit],body .btn-primary{background:#c54b09!important;color:white!important;border:0;border-radius:6px;padding:10px 18px;font-weight:600}
+body .bg-slate-100{background:#fafbfe;padding:11px}
+body .shadow-md,body .shadow-xl,.card{box-shadow:0 2px 5px #14264608;border:1px solid #dfe5ee;border-radius:12px}
+body .text-blue-900{color:#c54b09}
+body h3.text-2xl,body h2.text-4xl{font-size:21px}
+body .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+body .grid .grid{grid-template-columns:1fr}
+body .table{white-space:nowrap}
+body .table th{background:#ecf0f6;color:#304660}
+.metric i{float:right;font-size:20px}
+.metric strong{display:block;font-size:26px;margin-top:10px}
+.metric .subheader{letter-spacing:.04em}
+.guest .container-tight{width:min(440px,96vw)}
+.guest .card{border-top:5px solid #ff802c}
+.guest .page-center{min-height:100vh}
+.guest a{color:#a33c06}
+@media(max-width:800px){body .grid{grid-template-columns:1fr!important}body .conponentSection{padding:12px!important}.componentWrapper>div{overflow:auto}body .p-5{padding:1rem!important}}
+#menu.collapse{visibility:visible!important}
+.navbar-vertical .navbar-collapse{overflow-y:auto}
+body .form-control,body .form-select{height:auto;min-height:42px;padding:10px 12px!important}
+body .grid .grid{align-content:start}
+body .grid>*{min-width:0}
+body .guest-logo{display:block;height:auto;width:auto;margin-bottom:24px}
+body .guest-logo h3{margin-top:12px}
+body .table td,body .table th{padding:13px!important}
+body .table tr:hover{background:#fff8f3}
+body .table td a{color:#b54000}
+@media(min-width:992px){.navbar-vertical .nav-link{min-height:32px!important;padding:6px 12px!important}}

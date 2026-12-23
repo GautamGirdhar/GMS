@@ -55,6 +55,7 @@ def edit(request,pk):
         package.price = price
         package.desc = desc
         package.frequency = freq
+        package.save()
 
         package.schedules.clear()
         for schedule in schedules_res:
@@ -71,5 +72,10 @@ def edit(request,pk):
     return render(request,"package/edit.html",context)
 
 def delete(request,pk):
-    Package.objects.get(id = pk).delete()
+    from django.contrib import messages
+    package = Package.objects.get(id=pk)
+    if package.member_set.exists():
+        messages.error(request,'Reassign members before deleting a plan.')
+    else:
+        package.delete()
     return redirect("/package/")

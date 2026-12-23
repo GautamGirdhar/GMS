@@ -2,7 +2,7 @@
 
 {% block body %}
    <!-- component sections starts  -->
-   <div class="conponentSection p-5 sm:ml-64 bg-gray-200">
+   <div class="conponentSection p-5  bg-gray-200">
     <div class="componentWrapper">
         <!-- Form starts  -->
         <div class="formSection bg-white px-10 py-8 rounded shadow-md mb-4">
@@ -12,25 +12,25 @@
                 <!-- Col 1 -->
                 <div class="grid gap-2">       
                     <!-- Coach ID -->
-                    <input class="border w-full p-4 leading-tight bg-slate-100 disabled:cursor-not-allowed disabled:bg-slate-300" name="empId" type="text" placeholder="Coach ID" disabled value={{coach.coachId}} />
+                    <input class="border w-full p-4 leading-tight bg-slate-100 disabled:cursor-not-allowed disabled:bg-slate-300" name="empId" type="text" placeholder="Coach ID" disabled value="{{coach.coachId}}" />
                     <!-- Name -->
                     <input class="border w-full p-4 leading-tight bg-slate-100" name="name" type="text" placeholder="Name" required value="{{coach.name}}" />
                     <!-- Salary -->
-                    <input class="border w-full p-4 leading-tight bg-slate-100" name="salary" type="number" placeholder="Salary" required value={{coach.salary}} />
+                    <input class="border w-full p-4 leading-tight bg-slate-100" name="salary" type="number" placeholder="Salary" required value="{{coach.salary}}" />
                 </div>
                 <!-- Col 2 -->
                 <div class="grid gap-2">   
                     <!-- Phone -->
-                    <input class="border w-full p-4 leading-tight bg-slate-100" name="phone" type="tel" placeholder="Phone" required value={{coach.phone}} />
+                    <input class="border w-full p-4 leading-tight bg-slate-100" name="phone" type="tel" placeholder="Phone" required value="{{coach.phone}}" />
                     <!-- NID -->
-                    <input class="border w-full p-4 leading-tight bg-slate-100" name="nid" type="text" placeholder="NID" required value={{coach.nid}} />
+                    <input class="border w-full p-4 leading-tight bg-slate-100" name="nid" type="text" placeholder="NID" required value="{{coach.nid}}" />
                 </div>
                 <!-- Col 3 -->
                 <div class="grid gap-2">            
                     <!-- Address -->
                     <textarea class="border w-full p-4 leading-tight bg-slate-100" name="address" placeholder="Address" required >{{coach.address}}</textarea>
                      <!-- Reference -->
-                     <input class="border w-full p-4 leading-tight bg-slate-100" name="ref" type="text" placeholder="Refrence" value={{coach.ref}} />    
+                     <input class="border w-full p-4 leading-tight bg-slate-100" name="ref" type="text" placeholder="Refrence" value="{{coach.ref}}" />    
                 </div>
                 <!-- Schedule -->
                 <div class="col-span-3">

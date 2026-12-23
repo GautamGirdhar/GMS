@@ -3,7 +3,7 @@
 
 {% block body %}
 <!-- component sections starts  -->
-<div class="conponentSection p-5 sm:ml-64 bg-gray-200">
+<div class="conponentSection p-5  bg-gray-200">
   <div class="componentWrapper">
     <!-- Entry Form starts  -->
     <div class="formSection bg-white p-4 rounded shadow-md mb-4">
@@ -92,7 +92,7 @@
             <tr class="bg-white border text-sm text-center">
               <td class="px-6 py-4">{{member.memberId}}</td>
               <td class="px-6 py-4">{{member.name}}</td>
-              <td class="px-6 py-4">{{member.phone}}</td>
+              <td class="px-6 py-4">{{member.phone|default:"—"}}</td>
               <td class="px-6 py-4">{{member.package.name}}</td>
               <td class="px-6 py-4">{{member.join_date}}</td>
               <td class="px-6 py-4">{{member.status}}</td>

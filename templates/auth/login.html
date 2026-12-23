@@ -1,42 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-
-  <!-- tailwind cdn  -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
-</head>
-
-<body>
-  <main>
-    <section>
-      <div class="sm:flex gap-2 min-h-screen">
-        <!-- Left Side -->
-        <div class="info w-full bg-blue-900 grid justify-center items-center py-8">
-          <div class="grid text-center gap-2 text-white">
-            <div class="w-40 h-40 mx-auto">
-              <img class="w-full h-full rounded-full object-cover"
-                src="https://images.unsplash.com/photo-1547919307-1ecb10702e6f?q=80&w=1888&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                alt="">
-            </div>
-            <h2 class="text-4xl font-bold">Fitness Kingdom BD</h2>
-            <h4 class="text-xl">Gym Management System</h4>
-            <p class="text-sm">For emergency assistance: <a class="underline" href="tel:017XXXXX973">017XXXXX973</a></p>
-          </div>
-        </div>
-        <!-- Right Side -->
-        <div class="login w-full grid items-center">
-          <!-- Form -->
-          <form class="px-8 pt-6 pb-8 mb-4" method="post">
+{% extends 'base.html' %}{% block body %}<div class="page page-center"><div class="container-tight py-4"><div class="text-center mb-4 brand"><i class="fa-solid fa-dumbbell"></i> Fitness Kingdom</div><div class="card card-md"><div class="card-body"><form class="px-8 pt-6 pb-8 mb-4" method="post">
             {% csrf_token %}
-            <div class="icon w-full text-center mb-4">
-              <i class='bx bx-user text-6xl text-blue-900'></i>
+            <div class="guest-logo w-full text-center mb-4">
+              <i class='fa-solid fa-lock text-2xl text-blue-900'></i>
               <h3 class="text-2xl font-bold">
                 Sign In
               </h3>
@@ -63,11 +28,5 @@
                 Sign In
               </button>
             </div>
-            <a href="{% url "coachDashboard" %}" class="py-2 underline cursor-pointer inline-block">View as coach</pa>
-          </form>
-        </div>
-    </section>
-  </main>
-</body>
-
-</html>
+            <a href="{% url "coachDashboard" %}" class="py-2 underline cursor-pointer inline-block">View as coach</a>
+          </form></div></div></div></div>{% endblock %}

@@ -22,7 +22,7 @@ def index(request):
         gender = request.POST.get("gender")
         salary = request.POST.get("salary")
         address = request.POST.get("address")
-        ref = request.POST.get("red")
+        ref = request.POST.get("ref")
         schedules_res = request.POST.getlist("schedule")
 
         try:
@@ -162,13 +162,14 @@ def book(request):
             return redirect("/coach/activity/")       
 
         # For member
-        current_day = (datetime.now()).strftime('%A')
+        current_day = start_time.strftime('%A')
 
         try:
             # Check for member session fee
             member = Member.objects.get(memberId = memId)
-            if member.status == False:
-                messages.error(request,"Member Account Deactivated")      
+            if not member.status or (member.expires and member.expires < start_time.date()):
+                messages.error(request,"Membership inactive or expired")
+                return redirect("/coach/activity/")      
             else:
                 premium = False
                 for eqT in member.package.get_equipmentTypes():
@@ -228,7 +229,7 @@ def book(request):
         # end_time = start_time + timedelta(hours=1)
 
         # # For member
-        # current_day = (datetime.now()).strftime('%A')
+        # current_day = start_time.strftime('%A')
 
         # selectedStartTime = start_time.time()
         # selectedEndTime = end_time.time()
@@ -236,8 +237,9 @@ def book(request):
         #     eq = Equipment.objects.get(serial = serial)
         #     try:
         #         member = Member.objects.get(memberId=memId)
-        #         if member.status == False:
-        #             messages.error(request,"Member Account Deactivated")      
+        #         if not member.status or (member.expires and member.expires < start_time.date()):
+        #             messages.error(request,"Membership inactive or expired")
+
         #         else:
         #             # Check if member package supports selected time
         #             check_start_time = False

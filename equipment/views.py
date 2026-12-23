@@ -120,7 +120,7 @@ def book(request):
             return redirect("/equipment/activity/")
 
         # For member
-        current_day = (datetime.now()).strftime('%A')
+        current_day = start_time.strftime('%A')
 
         selectedStartTime = start_time.time()
         selectedEndTime = end_time.time()
@@ -128,8 +128,8 @@ def book(request):
             eq = Equipment.objects.get(serial = serial)
             try:
                 member = Member.objects.get(memberId=memId)
-                if member.status == False:
-                    messages.error(request,"Member Account Deactivated")      
+                if not member.status or (member.expires and member.expires < start_time.date()):
+                    messages.error(request,"Membership inactive or expired")      
                 else:
                     # Check if member package supports selected time
                     check_start_time = False

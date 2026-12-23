@@ -2,7 +2,7 @@
 
 {% block body %}
    <!-- component sections starts  -->
-   <div class="conponentSection p-5 sm:ml-64 bg-gray-200">
+   <div class="conponentSection p-5  bg-gray-200">
     <div class="componentWrapper">
           <!-- Entry Form starts  -->
     <div class="formSection bg-white p-4 rounded shadow-md mb-4">
@@ -13,10 +13,10 @@
           <div class="grid gap-2">
             <!-- Name -->
             <input class="border w-full p-4 leading-tight bg-slate-100" name="name" type="text" placeholder="Name"
-              required value={{package.name}} />
+              required value="{{package.name}}" />
             <!-- Price -->
             <input class="border w-full p-4 leading-tight bg-slate-100" name="price" type="number" placeholder="Price"
-              required value={{package.price}}  />
+              required value="{{package.price}}"  />
           </div>
           <!-- Col 2 -->
           <div class="grid gap-2">

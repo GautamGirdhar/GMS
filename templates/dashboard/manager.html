@@ -2,40 +2,14 @@
 
 {% block body %}
 <!-- component sections starts  -->
-<div class="conponentSection p-5 sm:ml-64 bg-gray-200">
+<div class="conponentSection p-5  bg-gray-200">
     <div class="componentWrapper">
-        <!-- Quick View  -->
-        <div
-        class="bg-gray-50 w-full p-4 shadow-xl rounded-md">
-            <div class="grid grid-cols-4 gap-4">
-                <div class="card bg-blue-900 rounded p-4 text-center text-white grid gap-2">
-                    <i class="fa-solid fa-coins text-4xl"></i>
-                    <h4 class="text-2xl">Funds</h4>
-                    <p>{{funds}} Taka</p>
-                </div>
-                <div class="card bg-blue-900 rounded p-4 text-center text-white grid gap-2">
-                    <i class="fa-solid fa-dumbbell text-4xl"></i>
-                    <h4 class="text-2xl">Coaches</h4>
-                    <p>{{coaches_count}}</p>
-                </div>
-                <div class="card bg-blue-900 rounded p-4 text-center text-white grid gap-2">
-                    <i class="fa-solid fa-clipboard-user text-4xl"></i>
-                    <h4 class="text-2xl">Stuffs</h4>
-                    <p>{{employees_count}}</p>
-                </div>
-                <div class="card bg-blue-900 rounded p-4 text-center text-white grid gap-2">
-                    <i class="fa-solid fa-users text-4xl"></i>
-                    <h4 class="text-2xl">Members</h4>
-                    <p>{{members_count}}</p>
-                </div>
-            </div>
-        </div>
-    </div>
+        {% include 'metrics.html' %}<div class="card card-body mt-3">Available funds · ৳ {{funds}} &nbsp; / &nbsp; Employees · {{employees_count}}</div></div>
     <div class="componentWrapper mt-8">
         <div class="bg-gray-50 w-full p-4 shadow-xl rounded-md">
-        <h2 class="text-4xl font-bold my-4">Overview for month: </h2>
+        <h2 class="text-4xl font-bold my-4">{{current_month_name}} overview </h2>
            <div class="grid grid-cols-3 gap-4">
-            <div class="col-1 border p-2">
+            <div class="border p-2">
                 <h3 class="text-xl font-semibold border-b">Pending Coach Salary</h3>
                 <ul>
                   {% for coach in coaches %}
@@ -43,10 +17,10 @@
                       <span>{{coach.name}}</span>
                       <span>{{coach.due}}</span>
                     </li>
-                  {% endfor %}
+                  {% empty %}<li>No records</li>{% endfor %}
                 </ul>
             </div>
-            <div class="col-2 border p-2">
+            <div class="border p-2">
                 <h3 class="text-xl font-semibold border-b">Pending Employee Salary</h3>
                 <ul>
                   {% for employee in employees %}
@@ -54,10 +28,10 @@
                       <span>{{employee.name}}</span>
                       <span>{{employee.due}}</span>
                     </li>
-                  {% endfor %}
+                  {% empty %}<li>No records</li>{% endfor %}
                 </ul>
             </div>
-            <div class="col-3 border p-2">
+            <div class="border p-2">
                 <h3 class="text-xl font-semibold border-b">New Members</h3>
                 <ul>
                   {% for member in members %}
@@ -65,7 +39,7 @@
                       <span>{{member.name}}</span>
                       <span>{{member.package.name}}</span>
                     </li>
-                  {% endfor %}              
+                  {% empty %}<li>No records</li>{% endfor %}              
                 </ul>
             </div>
            </div>
@@ -86,7 +60,7 @@
 <!-- component section ends -->
 {% endblock body %}
 {% block js %}
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/chart/chart.umd.js"></script>
 
 <script>
  const income = document.getElementById('incomeChart');

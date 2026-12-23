@@ -28,7 +28,7 @@ def index(request):
 def edit(request,pk):
     schedule = Schedule.objects.get(id = pk)
 
-    print(schedule)
+
 
     if request.method == "POST":
         name = request.POST.get("name")

@@ -2,7 +2,7 @@
 
 {% block body %}
 <!-- component sections starts  -->
-<div class="conponentSection p-5 sm:ml-64 bg-gray-200">
+<div class="conponentSection p-5  bg-gray-200">
     <div class="componentWrapper">
         <!-- Form starts  -->
         <div class="formSection bg-white px-10 py-8 rounded shadow-md mb-4">
@@ -14,26 +14,26 @@
                     <!-- User name -->
                     <input
                         class="border w-full p-4 leading-tight bg-slate-100 disabled:cursor-not-allowed disabled:bg-slate-300"
-                        name="username" type="text" placeholder="Username" value={{employee.username}} disabled />
+                        name="username" type="text" placeholder="Username" value="{{employee.username}}" disabled />
                     <!-- Name -->
                     <input class="border w-full p-4 leading-tight bg-slate-100" name="name" type="text"
                         placeholder="Name" value="{{employee.name}}" required />
                     <!-- Salary -->
                     <input class="border w-full p-4 leading-tight bg-slate-100" name="salary" type="number"
-                        placeholder="Salary" required value={{employee.salary}} />
+                        placeholder="Salary" required value="{{employee.salary}}" />
                 </div>
                 <!-- Col 2 -->
                 <div class="grid gap-2">
                     <!-- Employee ID -->
                     <input
                         class="border w-full p-4 leading-tight bg-slate-100 disabled:cursor-not-allowed disabled:bg-slate-300"
-                        name="empId" type="text" placeholder="Employee ID" disabled value={{employee.emp_id}} />
+                        name="empId" type="text" placeholder="Employee ID" disabled value="{{employee.emp_id}}" />
                     <!-- Phone -->
                     <input class="border w-full p-4 leading-tight bg-slate-100" name="phone" type="tel"
-                        placeholder="Phone" required value={{employee.phone}} />
+                        placeholder="Phone" required value="{{employee.phone}}" />
                     <!-- NID -->
                     <input class="border w-full p-4 leading-tight bg-slate-100" name="nid" type="text" placeholder="NID"
-                        required value={{employee.nid}} />
+                        required value="{{employee.nid}}" />
                 </div>
                 <!-- Col 3 -->
                 <div class="grid gap-2">
@@ -41,7 +41,7 @@
                     <textarea class="border w-full p-4 leading-tight bg-slate-100" name="address" placeholder="Address"
                         required>{{employee.address}}</textarea>
                     <!-- Password  -->
-                    <input class="border w-full p-4 leading-tight bg-slate-100" name="password" type="text"
+                    <input class="border w-full p-4 leading-tight bg-slate-100" name="password" type="password"
                         placeholder="Password" />
                 </div>
                 <!-- Schedule -->

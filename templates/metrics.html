@@ -1,0 +1,10 @@
+<div class="page-pretitle">{% now "l, j F Y" %}</div><h1 class="mb-3">Gym overview</h1>
+<div class="row g-3">{% for label,value,icon in cards %}<div class="col-12 col-sm-6 col-xl-4"><div class="card card-body metric"><div><i class="fa-solid fa-{{icon}}"></i><span class="subheader">{{label}}</span></div><strong>{{value}}</strong></div></div>{% endfor %}
+<div class="col-lg-7"><div class="card card-body"><h3>Member check-ins · last 7 days</h3><div style="height:215px"><canvas id="attendance"></canvas></div></div></div>
+<div class="col-lg-5"><div class="card card-body"><h3>Membership status</h3><div style="height:215px"><canvas id="membership"></canvas></div></div></div></div>
+{{stats|json_script:"stats"}}{{days|json_script:"days"}}{{counts|json_script:"counts"}}
+<script>
+function values(id){return JSON.parse(document.getElementById(id).textContent)}
+new Chart('attendance',{type:'bar',data:{labels:values('days'),datasets:[{data:values('counts'),backgroundColor:'#ef7124',borderRadius:5}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}})
+new Chart('membership',{type:'doughnut',data:{labels:['Active','Expired','Other'].map((x,i)=>x+' · '+values('stats')[i]),datasets:[{data:values('stats'),backgroundColor:['#203b60','#f27930','#acbbcf']}]},options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}})
+</script>

@@ -3,6 +3,7 @@ from django.db.models import Q, Sum
 from django.contrib import messages
 from datetime import datetime
 import datetime as dt
+import calendar
 
 from .models import Member
 from package.models import Package
@@ -47,6 +48,10 @@ def index(request):
         gender = request.POST.get("gender")
         packageId = request.POST.get("package")
 
+        amount = request.POST.get("amount")
+        if not name or not phone or Member.objects.filter(phone=phone).exists() or not (amount or '').isascii() or not amount.isdigit() or not (packageId or "").strip() or not packageId.split()[0].isdigit() or not Package.objects.filter(pk=packageId.split()[0]).exists():
+            messages.error(request,'Check member details, unique phone, package and payment.')
+            return redirect('member:index')
         packageId = packageId.split(" ");
         packageId = packageId[0]
         address = request.POST.get("address")
@@ -68,7 +73,7 @@ def index(request):
         if int(amount) > package.price:
             memberDue = package.price - int(amount)
         else:
-            memberDue = int(due) 
+            memberDue = package.price - int(amount) 
 
         member = Member.objects.create(
             name = name,
@@ -81,6 +86,7 @@ def index(request):
             ref = ref,
             due_payment = int(memberDue),
             memberId = "FKM-" + str(lastId+1),
+            expires = dt.date.today() if package.frequency == 'daily' else dt.date.today().replace(day=calendar.monthrange(dt.date.today().year,dt.date.today().month)[1]),
             join_date = datetime.now()
         )
 
@@ -90,12 +96,12 @@ def index(request):
             reason='admission',
             total_amount = package.price,
             payed_amount = amount,
-            due_amount = due,
+            due_amount = max(memberDue,0),
             member = member
         ) 
 
         timestamp = int(datetime.now().timestamp())
-        meta = MetaData.objects.last()
+        meta = MetaData.objects.last() or MetaData.objects.create(lastChecked=dt.date.today())
 
         Debit.objects.create(
             trxId = "FK-TRX-" + str(timestamp),
@@ -107,6 +113,7 @@ def index(request):
         )
         meta.funds += int(amount)
         meta.save()
+        return redirect("member:index")
 
     context = {
         'members':members,
@@ -132,7 +139,7 @@ def edit(request,pk):
         member.phone = phone
         member.nid = nid
         member.ref = ref
-        if member.package.id != int(packageId):
+        if member.package_id != int(packageId):
             member.package = Package.objects.get(id=packageId)
             member.due_payment += Package.objects.get(id=packageId).price
         member.address = address
@@ -195,10 +202,13 @@ def pay(request):
         memberId = request.POST.get("memberId")
         amount = request.POST.get("amount")
 
+        if not amount or not amount.isascii() or not amount.isdigit() or int(amount)<=0:
+            messages.error(request,"Enter a positive whole amount.")
+            return redirect("/member/bill/")
         total_amount = amount
         try:
             timestamp = int(datetime.now().timestamp())
-            meta = MetaData.objects.last()
+            meta = MetaData.objects.last() or MetaData.objects.create(lastChecked=dt.date.today())
 
             member = Member.objects.get(memberId = memberId)
             if member.status == False:
@@ -231,7 +241,7 @@ def pay(request):
 
 
             if updateThisMonth:
-                bill = Bill.objects.get(member = member, month = month)
+                bill = Bill.objects.get(member = member, month = month, year=year)
                 if float(amount) > bill.due_amount:
                     bill.advanced_amount = float(amount) - bill.due_amount
                     bill.due_amount = 0
@@ -251,7 +261,7 @@ def pay(request):
                 payed_by = member,
                 received_by = request.user
             )
-            meta.funds += int(amount)
+            meta.funds += int(total_amount)
             meta.save()
             member.save()
 

@@ -2,7 +2,7 @@
 
 {% block body %}
    <!-- component sections starts  -->
-   <div class="conponentSection p-5 sm:ml-64 bg-gray-200">
+   <div class="conponentSection p-5  bg-gray-200">
     <div class="componentWrapper">
         <!-- Entry Form starts  -->
         <div class="formSection bg-white p-4 rounded shadow-md mb-4">
@@ -27,9 +27,9 @@
                 <!-- Col 2 -->
                 <div class="grid gap-2">
                     <!-- Start Time -->
-                    <input class="border w-full p-4 leading-tight bg-slate-100" name="start_time" type="time" placeholder="Start Time" required value="{{schedule.start_time}}" />                 
+                    <input class="border w-full p-4 leading-tight bg-slate-100" name="start_time" type="time" placeholder="Start Time" required value="{{schedule.start_time|time:'H:i'}}" />                 
                    <!-- End Time -->
-                   <input class="border w-full p-4 leading-tight bg-slate-100" name="end_time" type="time" placeholder="End Time" required />                 
+                   <input class="border w-full p-4 leading-tight bg-slate-100" name="end_time" type="time" placeholder="End Time" value="{{schedule.end_time|time:'H:i'}}" required />                 
                 </div>
                 <div>
                     <button

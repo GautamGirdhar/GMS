@@ -1,134 +1,30 @@
-<!-- dashboard section starts  -->
-<div
-  class="dashboardContainer fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full sm:translate-x-0"
-  aria-label="Sidebar"
->
-  <div class="h-full px-3 py-4 overflow-y-auto bg-blue-900 relative">
-    <!-- dashboard top section  -->
-    <div
-      class="dashBoardTop mb-8 flex flex-col justify-center items-center text-gray-50 border-b-2 border-gray-200 pb-3"
-    >
-      <div class="iconSection pb-1">
-        <i class='bx bx-user text-6xl text-white'></i>
-      </div>
-
-      <div class="bottomText text-xl text-center leading-[1.5rem]">
-        <h1>Welcome,</h1>
-        <h1 class="font-semibold">{{request.user.username}}</h1>
-      </div>
-    </div>
-    <!-- dashboard top section  -->
-
-    <!-- dashboard lists  -->
-    <div class="dashBoardLinks">
-      <ul class="space-y-2 font-medium">
-        {% if request.user.is_manager %}
-        <li>
-            <a
-            href="{% url "managerDashboard" %}"
-            class="border border-gray-50 flex justify-center items-center p-2 text-gray-100 rounded hover:bg-gray-100 hover:text-gray-900"
-            >
-            <p class="ms-3">Dashboard</p>
-          </a>        
-        </li>
-        <li>
-          <a
-            href="{% url "user:index" %}"
-            class="border border-gray-50 flex justify-center items-center p-2 text-gray-100 rounded hover:bg-gray-100 hover:text-gray-900"
-          >
-            <p class="ms-3">Employee</p>
-          </a>
-        </li>
-        <!--  -->
-        <li>
-          <a
-            href="{% url "member:admin_view" %}"
-            class="border border-gray-50 flex justify-center items-center p-2 text-gray-100 rounded hover:bg-gray-100 hover:text-gray-900"
-          >
-            <p class="ms-3">Member</p>
-          </a>
-        </li>
-        <!--  -->
-        <li>
-          <a
-            href="{% url "coach:index" %}"
-            class="border border-gray-50 flex justify-center items-center p-2 text-gray-100 rounded hover:bg-gray-100 hover:text-gray-900"
-          >
-            <p class="ms-3">Coach</p>
-          </a>
-        </li>
-        <!--  -->
-        <li>
-          <a
-            href="{% url "equipment:index" %}"
-            class="border border-gray-50 flex justify-center items-center p-2 text-gray-100 rounded hover:bg-gray-100 hover:text-gray-900"
-          >
-            <p class="ms-3">Equipment</p>
-          </a>
-        </li>
-        <!--  -->
-        <li>
-          <a
-            href="{% url "schedule:index" %}"
-            class="border border-gray-50 flex justify-center items-center p-2 text-gray-100 rounded hover:bg-gray-100 hover:text-gray-900"
-          >
-            <p class="ms-3">Schedule</p>
-          </a>
-        </li>
-        <!--  -->
-        <li>
-          <a
-            href="{% url "package:index" %}"
-            class="border border-gray-50 flex justify-center items-center p-2 text-gray-100 rounded hover:bg-gray-100 hover:text-gray-900"
-          >
-            <p class="ms-3">Package</p>
-          </a>
-        </li>
-        <!--  -->
-        <li>
-          <a
-            href="{% url "transaction:index" %}"
-            class="border border-gray-50 flex justify-center items-center p-2 text-gray-100 rounded hover:bg-gray-100 hover:text-gray-900"
-          >
-            <p class="ms-3">Transaction</p>
-          </a>
-        </li>
-          {% else %}
-          <li>
-          <a
-          href="{% url "employeeDashboard" %}"
-          class="border border-gray-50 flex justify-center items-center p-2 text-gray-100 rounded hover:bg-gray-100 hover:text-gray-900"
-          >
-          <p class="ms-3">Dashboard</p>
-        </a>
-        </li>
-        <li>
-          <a
-            href="{% url "member:index" %}"
-            class="border border-gray-50 flex justify-center items-center p-2 text-gray-100 rounded hover:bg-gray-100 hover:text-gray-900"
-          >
-            <p class="ms-3">Members</p>
-          </a>
-        </li>
-        <!--  -->     
-      {% endif %}  
-      </ul>
-    </div>
-
-    <!-- dashboard lists ends   -->
-
-    <!-- logout  button starts  -->
-    <div class="logoutSection absolute bottom-3 left-3">
-      <div
-        class="logOutWrapper flex justify-between items-center cursor-pointer"
-      >
-        <a href="{% url "logout" %}" class="flex items-center justify-center logoutIcon bg-blue-400 w-10 h-10 rounded-full shadow-lg">
-          <i class='bx bx-log-out text-2xl text-white'></i>
-        </a>
-        <p class="text-lg pl-2 font-semibold text-gray-50">Logout</p>
-      </div>
-    </div>
-    <!-- logout  button ends  -->
-  </div>
-</div>
-<!-- dashboard section ends  -->
+<aside class="navbar navbar-vertical navbar-expand-lg" data-bs-theme="dark"><div class="container-fluid">
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+<div class="navbar-brand brand"><i class="fa-solid fa-dumbbell"></i> Fitness Kingdom</div>
+<div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav pt-2">
+<li class="subheader">Home</li>
+{% if request.user.is_manager %}<li class="nav-item"><a class="nav-link" href="/managerDashboard/"><span class="nav-link-icon"><i class="fa-solid fa-gauge-high"></i></span>Dashboard</a></li>{% endif %}
+{% if not request.user.is_manager %}<li class="nav-item"><a class="nav-link" href="/employeeDashboard/"><span class="nav-link-icon"><i class="fa-solid fa-gauge-high"></i></span>Dashboard</a></li>{% endif %}
+<li class="nav-item"><a class="nav-link" href="/member/"><span class="nav-link-icon"><i class="fa-solid fa-users"></i></span>Members</a></li>
+{% if request.user.is_manager %}<li class="nav-item"><a class="nav-link" href="/member/admin_view/"><span class="nav-link-icon"><i class="fa-solid fa-list-check"></i></span>Member accounts</a></li>{% endif %}
+<li class="nav-item"><a class="nav-link" href="/member/bill/"><span class="nav-link-icon"><i class="fa-solid fa-wallet"></i></span>Payments</a></li>
+<li class="nav-item"><a class="nav-link" href="/desk/attendance/"><span class="nav-link-icon"><i class="fa-solid fa-qrcode"></i></span>Attendance</a></li>
+<li class="subheader">Training</li>
+<li class="nav-item"><a class="nav-link" href="/desk/workout/"><span class="nav-link-icon"><i class="fa-solid fa-dumbbell"></i></span>Workouts</a></li>
+<li class="nav-item"><a class="nav-link" href="/desk/diet/"><span class="nav-link-icon"><i class="fa-solid fa-apple-whole"></i></span>Diet plans</a></li>
+<li class="nav-item"><a class="nav-link" href="/desk/bmi/"><span class="nav-link-icon"><i class="fa-solid fa-calculator"></i></span>BMI calculator</a></li>
+<li class="nav-item"><a class="nav-link" href="/coach/activity/"><span class="nav-link-icon"><i class="fa-solid fa-stopwatch"></i></span>Trainer booking</a></li>
+<li class="nav-item"><a class="nav-link" href="/equipment/activity/"><span class="nav-link-icon"><i class="fa-solid fa-calendar-check"></i></span>Equipment booking</a></li>
+{% if request.user.is_manager %}<li class="subheader">Management</li>{% endif %}
+{% if request.user.is_manager %}<li class="nav-item"><a class="nav-link" href="/coach/"><span class="nav-link-icon"><i class="fa-solid fa-user-tie"></i></span>Trainers</a></li>{% endif %}
+{% if request.user.is_manager %}<li class="nav-item"><a class="nav-link" href="/package/"><span class="nav-link-icon"><i class="fa-solid fa-layer-group"></i></span>Membership plans</a></li>{% endif %}
+{% if request.user.is_manager %}<li class="nav-item"><a class="nav-link" href="/desk/membership/"><span class="nav-link-icon"><i class="fa-solid fa-calendar-days"></i></span>Membership dates</a></li>{% endif %}
+{% if request.user.is_manager %}<li class="nav-item"><a class="nav-link" href="/user/"><span class="nav-link-icon"><i class="fa-solid fa-id-card"></i></span>Employees</a></li>{% endif %}
+{% if request.user.is_manager %}<li class="nav-item"><a class="nav-link" href="/equipment/"><span class="nav-link-icon"><i class="fa-solid fa-warehouse"></i></span>Equipment</a></li>{% endif %}
+{% if request.user.is_manager %}<li class="nav-item"><a class="nav-link" href="/schedule/"><span class="nav-link-icon"><i class="fa-solid fa-clock"></i></span>Schedules</a></li>{% endif %}
+{% if request.user.is_manager %}<li class="nav-item"><a class="nav-link" href="/transaction/"><span class="nav-link-icon"><i class="fa-solid fa-receipt"></i></span>Transactions</a></li>{% endif %}
+{% if request.user.is_manager %}<li class="nav-item"><a class="nav-link" href="/reports/"><span class="nav-link-icon"><i class="fa-solid fa-chart-line"></i></span>Reports</a></li>{% endif %}
+<li class="subheader">Account</li>
+<li class="nav-item"><a class="nav-link" href="/desk/profile/"><span class="nav-link-icon"><i class="fa-solid fa-user"></i></span>Profile & settings</a></li>
+<li class="nav-item"><a class="nav-link" href="/logout/"><span class="nav-link-icon"><i class="fa-solid fa-right-from-bracket"></i></span>Sign out</a></li>
+</ul></div></div></aside>

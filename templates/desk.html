@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block body %}<main class="p-4"><div class="row g-3">
+{% if form %}<div class="col-lg-5"><div class="card card-body"><h2>{{section|title}} {% if program %}plan{% endif %}</h2>
+<form method="post">{% csrf_token %}{{form.as_p}}<button class="btn btn-primary">{% if section == 'bmi' %}Calculate{% elif section == 'attendance' %}Check in{% else %}Save{% endif %}</button></form>
+{% if result %}<h2 class="mt-3">BMI · {{result}} kg/m²</h2>{% endif %}
+{% if section == 'profile' %}<a class="mt-3" href="/settings/password/">Change password</a>{% endif %}
+{% if qr %}<h3 class="mt-4">{{badge.name}}</h3><img width="205" src="{{qr}}" alt="Member check-in code"><code style="overflow-wrap:anywhere">{{code}}</code>{% endif %}
+</div></div>{% endif %}
+<div class="col"><div class="card card-body">
+{% if program %}<h2>Assigned plans</h2>{% for r in rows %}<article class="border-top py-3"><h3>{{r.title}} · {{r.member.name}}</h3>{{r.instructions|linebreaks}}<form method="post" action="{% url 'record' section r.pk %}">{% csrf_token %}<a href="{% url 'record' section r.pk %}">Edit</a> <button class="btn btn-sm btn-outline-danger ms-3" name="remove" onclick="return confirm('Delete this plan?')">Delete</button></form></article>{% empty %}No plans assigned.{% endfor %}
+{% elif section == 'attendance' %}<h2>Member QR codes</h2><p>Scan with a keyboard reader or paste a code in the scanner field. Leave it blank for manual entry.</p>
+{% for m in badges %}<a href="{% url 'record' section m.pk %}">{{m.name}} · {{m.memberId}}</a>{% empty %}Register a member to issue a code.{% endfor %}<h2 class="mt-4">Latest visits</h2>{% for v in visits %}<p>{{v.member.name}} · {{v.day}} · {{v.arrival}}</p>{% empty %}No visits yet.{% endfor %}
+{% elif section == 'membership' %}<h2>Membership dates</h2><table><tr><th>Member</th><th>Plan</th><th>Valid through</th></tr>{% for m in members %}<tr><td><a href="{% url 'record' section m.pk %}">{{m.name}}</a></td><td>{{m.package.name}}</td><td>{{m.expires|default:"Open"}}</td></tr>{% endfor %}</table>
+{% elif section == 'bmi' %}<h3>Body mass index</h3>Weight in kilograms divided by height in metres squared. Results are not stored.
+{% else %}<h3>{{request.user.username}}</h3>{% if request.user.is_manager %}Manager{% else %}Employee{% endif %}{% endif %}
+</div></div></div></main>{% endblock %}
